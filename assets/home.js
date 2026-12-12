@@ -65,13 +65,12 @@ function buildMap(){
     m.className="mk"+(has?"":" none");
     if(has)m.href=id+"/";else m.type="button";
     const k=MAPIDS.indexOf(id);
-    m.style.animationDelay=sec(T0+.95+k*.08);
-    m.style.setProperty("--pd",sec(T0+2+k*.35));
+    m.style.animationDelay=sec(T0+.2+k*.05);
     const [ox,oy]=MK_OFF[id]||[0,0];
     m.style.left=((R.cx+ox-VB[0])/VB[2]*100).toFixed(2)+"%";
     m.style.top=((R.cy+oy-VB[1])/VB[3]*100).toFixed(2)+"%";
-    m.innerHTML=CCTV_ICON+(has?'<i class="mk-dot"></i>':"")+'<span class="mk-lb"></span>';
-    m.querySelector(".mk-lb").style.animationDelay=sec(T0+1.3+k*.08);
+    m.innerHTML=CCTV_ICON+'<span class="mk-lb"></span>';
+    m.querySelector(".mk-lb").style.animationDelay=sec(T0+.4+k*.05);
     m.addEventListener("pointerenter",e=>enter(id,e));
     m.addEventListener("pointerleave",e=>leave(id,e));
     m.addEventListener("click",e=>pick(id,e));
@@ -98,6 +97,7 @@ function fillWx(w){
 function drawCard(){
   const id=hov||sel;
   card.innerHTML="";
+  card.classList.toggle("is-hint",!id);
   if(!id){
     const p=document.createElement("p");
     p.className="mc-h";p.textContent=t(isTouchUI()?"map_hint_touch":isSmall()?"map_hint_small":"map_hint");
@@ -151,39 +151,10 @@ const root=document.documentElement;
 const T0=root.classList.contains("intro")?1.6:0;
 const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches&&!root.classList.contains("fullmotion");
 const sec=n=>(n).toFixed(2)+"s";
-function countUp(el,to,delay){
-  if(!to){el.textContent=to;return}
-  const dur=2200;let t0=null;
-  el.textContent="1";
-  const step=ts=>{
-    if(t0===null)t0=ts+delay;
-    const k=Math.min(Math.max((ts-t0)/dur,0),1),e=1-Math.pow(1-k,3);
-    el.textContent=Math.round(1+(to-1)*e);
-    if(k<1)requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-let counted=false;
 function drawCounts(){
-  const a=$("#nCam"),b=$("#nReg");
-  if(counted){a.textContent=CAMS.length;b.textContent=REGIONS.length;return}
-  counted=true;
-  a.textContent=b.textContent="1";
-  setTimeout(()=>{countUp(a,CAMS.length,0);countUp(b,REGIONS.length,0)},(T0+1)*1000);
+  $("#nCam").textContent=CAMS.length;$("#nReg").textContent=REGIONS.length;
 }
-(()=>{
-  const box=$("#mapbox");
-  if(reduced)return;
-  addEventListener("pointermove",e=>{
-    if(e.pointerType!=="mouse")return;
-    const r=box.getBoundingClientRect();
-    const x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));
-    const y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
-    box.style.setProperty("--ty",(x*2.2).toFixed(2)+"deg");
-    box.style.setProperty("--tx",(-y*2.2).toFixed(2)+"deg");
-  },{passive:true});
-  box.addEventListener("pointerleave",()=>{box.style.setProperty("--tx","0deg");box.style.setProperty("--ty","0deg")});
-})();
+
 
 function labelMap(){
   drawHero();drawCounts();

@@ -61,6 +61,7 @@ const T={
     auto_title:"Auto mode",
     auto_desc:"Putar kamera otomatis dari kabupaten atau kota yang dipilih. Ketuk untuk memilih atau melepas.",
     auto_start:"Mulai auto mode",all_regions:"Semua kabupaten",
+    src_bll:"Pemkab Buleleng",
     footer2_all:". Situs ini tidak berafiliasi dengan Pemerintah Provinsi Bali maupun pemerintah kabupaten/kota.",
     k_regions:"Kabupaten",k_all_regions:"Semua",k_shuffle:"Acak",k_on_first:"Online duluan",k_only_on:"Hanya online",k_none_online:"Tidak ada kamera online pada sumber ini.",k_hide_ui:"Sembunyikan UI",k_settings:"Pengaturan",k_show_ui:"Tampilkan UI",k_region_aria:"Pilih kabupaten yang diputar",
     map_title:"Peta CCTV Bali per kabupaten",map_aria:"Peta Bali per kabupaten",
@@ -69,9 +70,9 @@ const T={
     open_region:"Buka CCTV {n}",open_short:"Buka",no_cctv:"Belum ada CCTV publik yang ditemukan di sini.",
     mk_aria:"{n}, {c} kamera",mk_aria_none:"{n}, belum ada CCTV",
     hero_title:"Seluruh CCTV Bali, di dalam satu layar.",
-    hero_sub:"Pilih kabupaten di peta untuk melihat kamera yang sedang menyala.",
+    hero_sub:"Pilih kabupaten di peta untuk membuka kameranya.",
     hero_cams:"kamera tersebar di",hero_regions:"kabupaten/kota",
-    search_home_ph:"Cari lokasi, kamera",search_home_aria:"Cari lokasi atau kamera",
+    search_home_ph:"Cari lokasi",search_home_aria:"Cari lokasi atau kamera",
     s_region:"{k} · {n} kamera",s_none:"Tidak ada hasil untuk “{q}”. Coba kata kunci lain.",s_more:"{n} hasil lain tidak ditampilkan. Persempit kata kunci.",
     fav_title:"Kamera favorit",fav_empty:"Belum ada favorit. Buka halaman kabupaten lalu tekan ☆ pada kamera.",
     fav_limit:"Menampilkan {n} dari {m} favorit terbaru. Kelola semuanya lewat tombol ★ Favorit di halaman kabupaten.",
@@ -120,13 +121,14 @@ const T={
     k_sec:"{n} s",k_source:"Source",k_src_all:"All cameras",k_src_fav:"Favorites",
     k_src_sel:"Last selection",k_src_link:"From link",k_count:"{i} / {n}",
     k_none:"No cameras in this source.",
-    home_title:"Bali Live CCTV",
+    home_title:"CCTV Live Bali",
     home_sub:"Watch public CCTV across all regencies and cities in Bali",
     back_home:"← All regencies",kota:"City",kab:"Regency",
     n_cams:"{n} cameras",home_total:"{n} cameras in {m} regencies/cities",
     auto_title:"Auto mode",
     auto_desc:"Cycle through cameras automatically from the regencies or cities you pick. Tap to select or clear.",
     auto_start:"Start auto mode",all_regions:"All regencies",
+    src_bll:"Buleleng Regency Government",
     footer2_all:". This site is not affiliated with the Bali Provincial Government or any city/regency government.",
     k_regions:"Regencies",k_all_regions:"All",k_shuffle:"Shuffle",k_on_first:"Online first",k_only_on:"Online only",k_none_online:"No online cameras in this source.",k_hide_ui:"Hide UI",k_settings:"Settings",k_show_ui:"Show UI",k_region_aria:"Choose which regencies to cycle",
     map_title:"Bali CCTV map by regency",map_aria:"Map of Bali by regency",
@@ -135,9 +137,9 @@ const T={
     open_region:"Open {n} CCTV",open_short:"Open",no_cctv:"No public CCTV has been found here yet.",
     mk_aria:"{n}, {c} cameras",mk_aria_none:"{n}, no CCTV yet",
     hero_title:"All of Bali's CCTV, on one screen.",
-    hero_sub:"Pick a regency on the map to see which cameras are live.",
+    hero_sub:"Pick a regency on the map to open its cameras.",
     hero_cams:"cameras spread across",hero_regions:"regencies/cities",
-    search_home_ph:"Search location, camera",search_home_aria:"Search location or camera",
+    search_home_ph:"Search location",search_home_aria:"Search location or camera",
     s_region:"{k} · {n} cameras",s_none:"No results for “{q}”. Try another keyword.",s_more:"{n} more results not shown. Narrow your search.",
     fav_title:"Favorite cameras",fav_empty:"No favorites yet. Open a regency page and tap ☆ on a camera.",
     fav_limit:"Showing {n} of {m} latest favorites. Manage them all with the ★ Favorites button on a regency page.",
@@ -280,7 +282,7 @@ const Theme=(()=>{
     const m=cur();
     btn.dataset.mode=m;
     btn.querySelector(".tl").textContent=t(m==="dark"?"theme_dark":"theme_light");
-    const a=t(m==="dark"?"theme_to_light":"theme_to_dark");
+    const a=t(m==="dark"?"theme_dark":"theme_light")+". "+t(m==="dark"?"theme_to_light":"theme_to_dark");
     btn.setAttribute("aria-label",a);btn.title=a;
   }
   function set(next){
